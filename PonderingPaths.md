@@ -38,7 +38,7 @@ The challenge was to execute the program using the abolute path
 
 ## My Solve
 **Flag:** `pwn.college{od5vZA_KK3L63_8Dz0dnX138-_f.QX1QTN0wCM0EzNzEzW}`
-In the problem statment it was givn that on executing the given program 
+In the problem statment it was given that on executing the given program 
 the flag is appeared
 ```
 hacker@paths~program-and-absolute-paths:~$ /challenge/run
@@ -62,4 +62,181 @@ This challenge again requires you to execute it by invoking its absolute path. Y
  the run file that is in the challenge directory that is, in turn, in the / directory. If you invoke
 the challenge correctly, it will give you the flag. Good luck!
 ```
+# 3.Position thy Self
+The challenge prompted to execute the path which was in a different directory using the `cd` command
+
+## My Solve
+**Flag:**  `pwn.college{YCkPBwexBumi9tQ2bifM4nYWmGy.QX2QTN0wCM0EzNzEzW}`
+In the problem the flag was given in an absolute path that belonged to a specific directory.
+```
+hacker@paths~position-thy-self:~$ /challenge/run
+Incorrect...
+You are not currently in the /usr/share/doc directory.
+Please use the `cd` utility to change directory appropriately.
+hacker@paths~position-thy-self:~$ cd /usr/share/doc
+hacker@paths~position-thy-self:/usr/share/doc$ /challenge/run
+Correct!!!
+/challenge/run is an absolute path, invoked from the right directory!
+Here is your flag:
+pwn.college{YCkPBwexBumi9tQ2bifM4nYWmGy.QX2QTN0wCM0EzNzEzW}
+```
+## What I learned
+`~` denotes the cuurent path where the shell is located, mostly pointing the home director,
+The `cd` command changes the directory by passing a path in it as an argument.
+
+## Reference
+The video given under the pondering paths was the reference used
+`https://youtu.be/b67Jq6IZ3U8?list=PL-ymxv0nOtqqRAz1x90vxNbhmSkeYxHVC`
+
+# 4.Position elsewhere
+The challenge was to find the flag which is not in the cuurent directory used by the shell.
+
+## My Solve
+**Flag:** `pwn.college{cnJFB5EiplsVkthNd0KkKvSwv9-.QX3QTN0wCM0EzNzEzW}`
+In the problem statement it was given that the flag is located in a path that belonged to a specific directory , so by using the cd command the directory could be changed
+```
+hacker@paths~position-elsewhere:~$ /challenge/run
+Incorrect...
+You are not currently in the /usr/share/build-essential directory.
+Please use the `cd` utility to change directory appropriately.
+hacker@paths~position-elsewhere:~$ cd /usr/share/build-essential
+hacker@paths~position-elsewhere:/usr/share/build-essential$ /challenge/run
+Correct!!!
+/challenge/run is an absolute path, invoked from the right directory!
+Here is your flag:
+pwn.college{cnJFB5EiplsVkthNd0KkKvSwv9-.QX3QTN0wCM0EzNzEzW}
+```
+## What I learned
+`~` denotes the cuurent path where the shell is located, mostly pointing the home director,
+The `cd` command changes the directory by passing a path in it as an argument.
+
+## Reference
+The video given under the pondering paths was the reference used
+`https://youtu.be/b67Jq6IZ3U8?list=PL-ymxv0nOtqqRAz1x90vxNbhmSkeYxHVC`
+
+# 5. Position yet elsewhere
+The challenge was to find the flag which is not in the cuurent directory used by the shell.
+
+## My Solve
+**Flag:** `pwn.college{ceiT0Y1KsE_sx7f7bXUcsquKe1x.QX4QTN0wCM0EzNzEzW}`
+In the problem statement it was given that the flag is located in a path that belonged to a specific directory , so by using the cd command the directory could be changed
+```
+hacker@paths~position-yet-elsewhere:~$ /challenge/run
+Incorrect...
+You are not currently in the /sys directory.
+Please use the `cd` utility to change directory appropriately.
+hacker@paths~position-yet-elsewhere:~$ cd /sys
+hacker@paths~position-yet-elsewhere:/sys$ /challenge/run
+Correct!!!
+/challenge/run is an absolute path, invoked from the right directory!
+Here is your flag:
+```
+## What I learned
+
+## Reference
+The video given under the pondering paths was the reference used
+`https://youtu.be/b67Jq6IZ3U8?list=PL-ymxv0nOtqqRAz1x90vxNbhmSkeYxHVC`
+
+# 6. Implicit relative paths,from/
+The challenge was to invoke the flag using relative paths 
+
+## My Solve
+**Flag:** `pwn.college{IiDBfYEmvfDGY867KnIufan-GnL.QX5QTN0wCM0EzNzEzW}`
+In this problem we need to be in the directory where the /challnge/run is present then use the relative path of it.
+```
+hacker@paths~implicit-relative-paths-from-:~$ /challenge/run
+Incorrect...
+You are not currently in the / directory.
+Please use the `cd` utility to change directory appropriately.
+hacker@paths~implicit-relative-paths-from-:~$ cd /
+hacker@paths~implicit-relative-paths-from-:/$ challenge/run
+Correct!!!
+challenge/run is a relative path, invoked from the right directory!
+Here is your flag:
+pwn.college{IiDBfYEmvfDGY867KnIufan-GnL.QX5QTN0wCM0EzNzEzW}
+```
+## What I learned
+Specifying a file depends on where the terminal prompt is located.
+I learned what a relative directory is .
+## Refernce 
+The problem statement was the refernce used
+```
+Now you're familiar with the concept of referring to absolute paths and changing directories. If you put in absolute paths everywhere, then it really doesn't matter what directory you are in, as you likely found out in the previous three challenges.
+
+However, the current working directory does matter for relative paths.
+
+A relative path is any path that does not start at root (i.e., it does not start with /).
+A relative path is interpreted relative to your current working directory (cwd).
+Your cwd is the directory that your prompt is currently located at.
+This means how you specify a particular file, depends on where the terminal prompt is located.
+
+Imagine we want to access some file located at /tmp/a/b/my_file.
+
+If my cwd is /, then a relative path to the file is tmp/a/b/my_file.
+If my cwd is /tmp, then a relative path to the file is a/b/my_file.
+If my cwd is /tmp/a/b/c, then a relative path to the file is ../my_file. The .. refers to the parent directory.
+Let's try it here! You'll need to run /challenge/run using a relative path while having a current working directory of /. For this level, I'll give you a hint. Your relative path starts with the letter c
+```
+# 7.Explicit relative paths, from/
+In this challenge we need to locate the flag using relative paths like `.\abc\efg`
+
+# My Solve
+**Flag:** `pwn.college{YGr0WEe_JZlTeJlLdnSIC7VtH8h.QXwUTN0wCM0EzNzEzW}`
+In the given problem statement we need to locate the flag using relative path in a specific directory here it is the root directory
+```
+hacker@paths~explicit-relative-paths-from-:~$ /challenge/run
+Incorrect...
+You are not currently in the / directory.
+Please use the `cd` utility to change directory appropriately.
+hacker@paths~explicit-relative-paths-from-:~$ cd /
+hacker@paths~explicit-relative-paths-from-:/$ ./challenge/run
+Correct!!!
+./challenge/run is a relative path, invoked from the right directory!
+Here is your flag:
+pwn.college{YGr0WEe_JZlTeJlLdnSIC7VtH8h.QXwUTN0wCM0EzNzEzW}
+```
+## What I learned
+Representing relative paths
+
+
+## Reference
+The problem statement was the reference used
+```
+Previously, your relative path was "naked": it directly specified the directory to descend into from the current directory. In this level, we're going to explore more explicit relative paths.
+
+In most operating systems, including Linux, every directory has two implicit entries that you can reference in paths: . and ... The first, ., refers right to the same directory, so the following absolute paths are all identical to each other:
+
+/challenge
+/challenge/.
+/challenge/./././././././././
+/./././challenge/././
+The following relative paths are also all identical to each other:
+
+challenge
+./challenge
+./././challenge
+challenge/.
+Of course, if your current working directory is /, the above relative paths are equivalent to the above absolute paths.
+```
+
+# 8.Implicit Relative path
+
+ ## My Solve
+ **Flag:** `pwn.college{ME62xGXIHnobqjuIYUETwN6Hn9i.QXxUTN0wCM0EzNzEzW}`
+In the problem we  need to invoke the file to acces the flag
+```
+hacker@paths~implicit-relative-path:~$ /challenge/run
+Incorrect...
+You are not currently in the /challenge directory.
+Please use the `cd` utility to change directory appropriately.
+hacker@paths~implicit-relative-path:~$ cd /challenge
+hacker@paths~implicit-relative-path:/challenge$ ./run
+Correct!!!
+./run is a relative path, invoked from the right directory!
+Here is your flag:
+pwn.college{ME62xGXIHnobqjuIYUETwN6Hn9i.QXxUTN0wCM0EzNzEzW}
+```
+## What I Learned
+/ =Finding the file
+./ = acessing the file from current directory
 
