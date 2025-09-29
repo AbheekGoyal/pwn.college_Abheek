@@ -240,3 +240,17 @@ pwn.college{ME62xGXIHnobqjuIYUETwN6Hn9i.QXxUTN0wCM0EzNzEzW}
 / =Finding the file
 ./ = acessing the file from current directory
 
+# 9.Home sweet home
+The challenge is to find the flag where the argument is an absolute path with 3 characters or less
+
+## My Solve
+**Flag:** `pwn.college{YKu-o28NOfYG0JDJPGz7eiBV-zv.QXzMDO0wCM0EzNzEzW}`
+In the given problem statement /challenge/run reads the flag when the argument contains an absolute path with three charcters or less
+```
+hacker@paths~home-sweet-home:~$ /challenge/run ~/j
+Writing the file to /home/hacker/j!
+... and reading it back to you:
+pwn.college{YKu-o28NOfYG0JDJPGz7eiBV-zv.QXzMDO0wCM0EzNzEzW}
+```
+## What I learned
+Use of `~` to expand in the absolute path
